@@ -1,0 +1,81 @@
+CSE233 - Assignment 2
+Basic Forks and C Style Development
+
+1. Process creation using fork()
+File: process_creation.c
+
+The program calls fork() to create a new process. fork() returns 0 in the child process, a positive process ID in the parent process, and -1 if process creation fails. The child and parent print their process IDs using getpid(). The order of the two output lines can vary because the operating system schedules the processes.
+
+2. Starting a process in the background
+
+Command:
+sleep 300 &
+
+The ampersand (&) starts the sleep command in the background, allowing the shell to accept another command without waiting for sleep to finish.
+
+To list background jobs started by the current shell:
+jobs
+
+3. Stopping a process
+
+Find sleep processes:
+ps aux | grep sleep
+
+Stop a process by replacing PID with its actual process ID:
+kill PID
+
+Check the process list again:
+ps aux | grep sleep
+
+The grep command itself may also appear in the results.
+
+4. Pausing and resuming a process
+
+Pause:
+kill -STOP PID
+
+Resume:
+kill -CONT PID
+
+SIGSTOP suspends the process. SIGCONT allows a stopped process to continue.
+
+5. Role of the Linker
+
+The linker combines object files and required library code or references, resolves symbols between separately compiled files, and produces an executable program. In this lab, file1.c defines the hello() function and file2.c calls it. The command below compiles and links both source files into one executable:
+
+gcc file1.c file2.c -o output_program
+
+Run it with:
+./output_program
+
+Expected output:
+Hello from file1!
+
+6. Role of the Loader
+
+The loader is the operating-system component responsible for preparing an executable to run. It loads the program into memory, prepares its execution environment, and arranges for required shared libraries to be available.
+
+The lab uses ldd to display the executable's dynamic-library dependencies:
+
+gcc simple_program.c -o simple_program
+ldd simple_program
+
+The exact library names and paths depend on the Linux distribution and system configuration.
+
+7. Build instructions
+
+Build all C examples:
+make
+
+Run the programs:
+./process_creation
+./output_program
+./simple_program
+
+Inspect dynamic dependencies:
+ldd simple_program
+
+Remove generated executables:
+make clean
+
+Note: The background-process, stop, pause, and resume exercises are shell-command exercises, so they are demonstrated with the commands in sections 2-4 rather than separate C source files.
